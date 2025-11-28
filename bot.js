@@ -151,10 +151,14 @@ bot.command('start', async (ctx) => {
 });
 
 bot.command('miniapp', subscriptionGuard, async (ctx) => {
+    const telegramUser = ctx.from; // Get the user object
+
+    // CONSTRUCT THE URL: Append the '/tma' route and the user's ID as a query parameter
+    const miniAppUrlWithId = `${MINI_APP_URL}/tma?tg_id=${telegramUser.id}`;
     await ctx.reply('🚀 Launching the **Telegram Mini App** for a better experience!', {
         parse_mode: 'Markdown',
         ...Markup.inlineKeyboard([
-            [Markup.button.webApp('Open Dashboard', MINI_APP_URL)]
+            [Markup.button.webApp('Open Dashboard', miniAppUrlWithId)]
         ])
     });
 });

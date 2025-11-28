@@ -55,13 +55,14 @@ export const getUserProfile = async (req, res) => {
     try {
         const { data: user } = await supabase
             .from('users')
-            .select('id, username, first_name, last_name, photo_url, email, plan, created_at')
+            .select('id, username, first_name, last_name, photo_url, email, plan, subscription_status, created_at')
             .eq('telegram_id', telegramId)
             .single();
 
         if (!user) {
             return res.status(404).json({ error: "User profile not found." });
         }
+        console.log("Fetched user profile for Telegram ID:", telegramId, user);
 
         return res.status(200).json(user);
     } catch (e) {
